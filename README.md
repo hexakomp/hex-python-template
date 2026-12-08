@@ -19,17 +19,17 @@ Install directly from GitHub with `uv` or `pip`:
 
 ```bash
 # Using uv
-uv add "hex-fastapi-core @ git+https://github.com/<your-org>/hex-python-template.git@v0.1.0"
+uv add "hex-fastapi-core @ git+https://github.com/hexakomp/hex-python-template.git@v0.1.0"
 
 # Using pip
-pip install "hex-fastapi-core @ git+https://github.com/<your-org>/hex-python-template.git@v0.1.0"
+pip install "hex-fastapi-core @ git+https://github.com/hexakomp/hex-python-template.git@v0.1.0"
 ```
 
 Or add it to your host app's `pyproject.toml`:
 
 ```toml
 dependencies = [
-    "hex-fastapi-core @ git+https://github.com/<your-org>/hex-python-template.git@v0.1.0",
+    "hex-fastapi-core @ git+https://github.com/hexakomp/hex-python-template.git@v0.1.0",
     "uvicorn[standard]>=0.30.0",
     "aiosqlite>=0.20.0", # or asyncpg for PostgreSQL
 ]
