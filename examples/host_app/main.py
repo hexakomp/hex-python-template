@@ -6,10 +6,8 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from examples.host_app.models import AppUser, Item
-from examples.host_app.router import build_item_router
-from examples.host_app.schemas import AppUserCreate, AppUserRead, AppUserUpdate
-from examples.host_app.service import ItemService
+from examples.host_app.features.items import Item, ItemService, build_item_router
+from examples.host_app.features.users import AppUser, AppUserCreate, AppUserRead, AppUserUpdate
 from hex_fastapi_core import (
     AuthConfig,
     Base,
@@ -38,6 +36,10 @@ def create_host_app(database_url: str = "sqlite+aiosqlite:///./example_app.db") 
 
     app = FastAPI(title="Example Host App", lifespan=lifespan)
     register_exception_handlers(app)
+
+    @app.get("/", tags=["health"])
+    async def root() -> dict[str, str]:
+        return {"message": "Hexbase is running"}
 
     auth_config = AuthConfig(
         secret_key="change-me-to-a-long-random-secret-key",

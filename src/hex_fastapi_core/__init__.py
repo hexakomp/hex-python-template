@@ -1,8 +1,7 @@
 """hex_fastapi_core: Reusable async FastAPI + SQLAlchemy 2.0 core library."""
 
-from hex_fastapi_core.common import (
+from hex_fastapi_core.core import (
     AlreadyExistsError,
-    AuthConfig,
     Base,
     BaseCRUDService,
     BaseSchema,
@@ -17,7 +16,8 @@ from hex_fastapi_core.common import (
     ValidationError,
     register_exception_handlers,
 )
-from hex_fastapi_core.core.auth import (
+from hex_fastapi_core.features.auth import (
+    AuthConfig,
     PasswordLoginRequest,
     PinLoginRequest,
     RefreshTokenRequest,
@@ -33,7 +33,7 @@ from hex_fastapi_core.core.auth import (
     hash_secret,
     verify_secret,
 )
-from hex_fastapi_core.core.user import (
+from hex_fastapi_core.features.user import (
     BaseUser,
     UserBase,
     UserCreate,
